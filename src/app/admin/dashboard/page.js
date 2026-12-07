@@ -25,14 +25,18 @@ export default function AdminDashboard() {
             </p>
           </Link>
 
-          <div className="bg-white p-6 rounded-xl shadow-sm border">
+ <Link
+            href="/admin/usermanagement"
+            className="bg-white p-6 rounded-xl shadow-sm border hover:shadow-md"
+          >
+        
             <Users className="text-blue-600 mb-4" size={30} />
             <h3 className="font-bold text-lg">User Management</h3>
             <p className="text-gray-500 mt-2 text-sm">
               Manage system users.
             </p>
-          </div>
-
+      
+</Link>
         </div>
       </DashboardShell>
     </ProtectedRoute>
