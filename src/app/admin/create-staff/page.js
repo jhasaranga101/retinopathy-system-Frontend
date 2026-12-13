@@ -13,7 +13,10 @@ export default function CreateStaffPage() {
     fullName: "",
     email: "",
     password: "",
-    phone: "",
+    employeeId: "",
+    medicalLicenseNumber: "",
+    department: "",
+    mobileNumber: "",
     role: "DOCTOR"
   });
 
@@ -44,7 +47,10 @@ export default function CreateStaffPage() {
         fullName: "",
         email: "",
         password: "",
-        phone: "",
+        employeeId: "",
+        medicalLicenseNumber: "",
+        department: "",
+        mobileNumber: "",
         role: "DOCTOR"
       });
 
@@ -111,10 +117,47 @@ export default function CreateStaffPage() {
             />
 
             <input
-              name="phone"
-              placeholder="Phone Number"
-              value={form.phone}
+              name="employeeId"
+              placeholder="Employee ID"
+              value={form.employeeId}
               onChange={handleChange}
+              maxLength={50}
+              required
+              className="w-full border p-3 rounded-lg"
+            />
+
+            <input
+              name="medicalLicenseNumber"
+              placeholder="Medical License Number"
+              value={form.medicalLicenseNumber}
+              onChange={handleChange}
+              maxLength={100}
+              required
+              className="w-full border p-3 rounded-lg"
+            />
+
+            <select
+              name="department"
+              value={form.department}
+              onChange={handleChange}
+              required
+              className="w-full border p-3 rounded-lg"
+            >
+              <option value="" disabled>Select Department</option>
+              <option value="Ophthalmology">Ophthalmology</option>
+              <option value="Vitreoretinal Unit">Vitreoretinal Unit</option>
+              <option value="Medical Retina">Medical Retina</option>
+              <option value="Retinal Imaging Unit">Retinal Imaging Unit</option>
+            </select>
+
+            <input
+              type="tel"
+              name="mobileNumber"
+              placeholder="Mobile Number"
+              value={form.mobileNumber}
+              onChange={handleChange}
+              pattern="\+?[0-9\s()-]{7,20}"
+              required
               className="w-full border p-3 rounded-lg"
             />
 

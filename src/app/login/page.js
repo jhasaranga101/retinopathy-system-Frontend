@@ -43,73 +43,85 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-slate-100 px-4">
+    <div className="min-h-screen flex items-center justify-center bg-[#F6F9FC] px-4 py-10">
 
-      <div className="bg-white w-full max-w-md rounded-2xl shadow-lg p-8">
+      <div className="w-full max-w-md overflow-hidden rounded-2xl border border-[#D5E2F0] bg-white shadow-[0_8px_30px_rgba(11,46,89,0.10)]">
 
-        <h1 className="text-2xl font-bold text-center text-blue-700">
-          DR Management System
-        </h1>
+        {/* Brand header */}
+        <div className="bg-[#0B2E59] px-8 py-8 text-center">
+          
 
-        <p className="text-gray-500 text-center mt-2 mb-8">
-          Sign in to your account
-        </p>
+          <h1 className="text-2xl font-bold text-white">
+            DR Management System
+          </h1>
 
-        {error && (
-          <div className="bg-red-100 text-red-600 p-3 rounded-lg mb-4">
-            {error}
+          <p className="mt-1 text-sm text-[#EBF3FC]/80">
+            Sign in to your account
+          </p>
+        </div>
+
+        {/* Form body */}
+        <div className="p-8">
+
+          {error && (
+            <div className="mb-5 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+              {error}
+            </div>
+          )}
+
+          <form onSubmit={handleLogin} className="space-y-5">
+
+            <div>
+              <label className="mb-2 block text-sm font-medium text-[#10243E]">
+                Email Address
+              </label>
+
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="Enter your email"
+                required
+                className="w-full rounded-lg border border-[#D5E2F0] bg-white p-3 text-[#10243E] placeholder:text-[#4A607A]/60 outline-none transition focus:border-[#0F52BA] focus:ring-2 focus:ring-[#2B7DE9]/30"
+              />
+            </div>
+
+            <div>
+              <label className="mb-2 block text-sm font-medium text-[#10243E]">
+                Password
+              </label>
+
+              <input
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Enter your password"
+                required
+                className="w-full rounded-lg border border-[#D5E2F0] bg-white p-3 text-[#10243E] placeholder:text-[#4A607A]/60 outline-none transition focus:border-[#0F52BA] focus:ring-2 focus:ring-[#2B7DE9]/30"
+              />
+            </div>
+
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-full rounded-lg bg-[#0F52BA] p-3 font-semibold text-white transition hover:bg-[#2B7DE9] disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              {loading ? "Signing in..." : "Login"}
+            </button>
+
+          </form>
+
+          <div className="mt-6 rounded-lg bg-[#EBF3FC] p-3 text-center text-sm text-[#4A607A]">
+            Don't have an account?{" "}
+            <Link
+              href="/register"
+              className="font-semibold text-[#0F52BA] hover:underline"
+            >
+              Register
+            </Link>
           </div>
-        )}
 
-        <form onSubmit={handleLogin} className="space-y-5">
-
-          <div>
-            <label className="block mb-2 font-medium">
-              Email Address
-            </label>
-
-            <input
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="Enter your email"
-              required
-              className="w-full border rounded-lg p-3 outline-none focus:ring-2 focus:ring-blue-500"
-            />
-          </div>
-
-          <div>
-            <label className="block mb-2 font-medium">
-              Password
-            </label>
-
-            <input
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="Enter your password"
-              required
-              className="w-full border rounded-lg p-3 outline-none focus:ring-2 focus:ring-blue-500"
-            />
-          </div>
-
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full bg-blue-600 hover:bg-blue-700 text-white p-3 rounded-lg font-semibold disabled:opacity-50"
-          >
-            {loading ? "Signing in..." : "Login"}
-          </button>
-
-        </form>
-
-        <p className="text-center mt-6 text-gray-600">
-          Don't have an account?{" "}
-          <Link href="/register" className="text-blue-600 font-semibold">
-            Register
-          </Link>
-        </p>
-
+        </div>
       </div>
     </div>
   );

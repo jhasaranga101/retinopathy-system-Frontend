@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -167,65 +166,65 @@ export default function AdminPatientsPage() {
 
   if (loading) {
     return (
-      <div className="p-6 text-center text-gray-500">
+      <div className="p-6 text-center text-[#4A607A]">
         Loading patient information...
       </div>
     );
   }
 
   return (
-    <div className="p-6 space-y-6">
+    <div className="min-h-screen space-y-6 bg-[#F6F9FC] p-6">
 
       {/* Page heading */}
       <div>
-        <h1 className="text-2xl font-bold text-gray-800">
+        <h1 className="text-2xl font-bold text-[#0B2E59]">
           Patient Management
         </h1>
 
-        <p className="text-gray-500 mt-1">
+        <p className="mt-1 text-[#4A607A]">
           Verify patient identities and manage doctor assignments.
         </p>
       </div>
 
       {/* Statistics */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-4">
 
-        <div className="bg-white rounded-xl shadow-sm border p-5">
-          <p className="text-sm text-gray-500">
+        <div className="rounded-xl border border-[#D5E2F0] border-l-4 border-l-[#0F52BA] bg-white p-5 shadow-sm">
+          <p className="text-sm text-[#4A607A]">
             Total Patients
           </p>
 
-          <h2 className="text-3xl font-bold text-gray-800 mt-2">
+          <h2 className="mt-2 text-3xl font-bold text-[#0B2E59]">
             {patients.length}
           </h2>
         </div>
 
-        <div className="bg-white rounded-xl shadow-sm border p-5">
-          <p className="text-sm text-gray-500">
+        <div className="rounded-xl border border-[#D5E2F0] border-l-4 border-l-green-600 bg-white p-5 shadow-sm">
+          <p className="text-sm text-[#4A607A]">
             Assigned Patients
           </p>
 
-          <h2 className="text-3xl font-bold text-green-600 mt-2">
+          <h2 className="mt-2 text-3xl font-bold text-green-600">
             {assignedCount}
           </h2>
         </div>
 
-        <div className="bg-white rounded-xl shadow-sm border p-5">
-          <p className="text-sm text-gray-500">
+        <div className="rounded-xl border border-[#D5E2F0] border-l-4 border-l-orange-500 bg-white p-5 shadow-sm">
+          <p className="text-sm text-[#4A607A]">
             Unassigned Patients
           </p>
 
-          <h2 className="text-3xl font-bold text-orange-500 mt-2">
+          <h2 className="mt-2 text-3xl font-bold text-orange-500">
             {unassignedCount}
           </h2>
         </div>
 
-        <div className="bg-white rounded-xl shadow-sm border p-5">
-          <p className="text-sm text-gray-500">
+        <div className="rounded-xl border border-[#D5E2F0] border-l-4 border-l-orange-500 bg-white p-5 shadow-sm">
+          <p className="text-sm text-[#4A607A]">
             Pending Verification
           </p>
 
-          <h2 className="text-3xl font-bold text-orange-500 mt-2">
+          <h2 className="mt-2 text-3xl font-bold text-orange-500">
             {pendingCount}
           </h2>
         </div>
@@ -234,28 +233,28 @@ export default function AdminPatientsPage() {
 
       {/* Messages */}
       {error && (
-        <div className="bg-red-50 border border-red-200 text-red-700 p-3 rounded-lg">
+        <div className="rounded-lg border border-red-200 bg-red-50 p-3 text-red-700">
           {error}
         </div>
       )}
 
       {success && (
-        <div className="bg-green-50 border border-green-200 text-green-700 p-3 rounded-lg">
+        <div className="rounded-lg border border-green-200 bg-green-50 p-3 text-green-700">
           {success}
         </div>
       )}
 
       {/* Patient table */}
-      <div className="bg-white rounded-xl shadow-sm border overflow-hidden">
+      <div className="overflow-hidden rounded-xl border border-[#D5E2F0] bg-white shadow-sm">
 
-        <div className="p-5 border-b flex flex-col md:flex-row justify-between gap-4">
+        <div className="flex flex-col justify-between gap-4 border-b border-[#D5E2F0] p-5 md:flex-row">
 
           <div>
-            <h2 className="text-lg font-semibold text-gray-800">
+            <h2 className="text-lg font-semibold text-[#0B2E59]">
               Registered Patients
             </h2>
 
-            <p className="text-sm text-gray-500 mt-1">
+            <p className="mt-1 text-sm text-[#4A607A]">
               Review submitted NIC details, verify accounts, and assign doctors.
             </p>
           </div>
@@ -265,36 +264,36 @@ export default function AdminPatientsPage() {
             placeholder="Search patients..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="border border-gray-300 rounded-lg px-4 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500 md:w-72"
+            className="rounded-lg border border-[#D5E2F0] bg-white px-4 py-2 text-sm text-[#10243E] outline-none transition placeholder:text-[#4A607A]/60 focus:border-[#0F52BA] focus:ring-2 focus:ring-[#2B7DE9]/30 md:w-72"
           />
 
         </div>
 
         <div className="overflow-x-auto">
 
-          <table className="w-full text-sm text-left">
+          <table className="w-full text-left text-sm">
 
-            <thead className="bg-gray-50 text-gray-600">
+            <thead className="bg-[#0B2E59] text-white">
               <tr>
-                <th className="px-5 py-4">Patient</th>
-                <th className="px-5 py-4">NIC / Date of birth</th>
-                <th className="px-5 py-4">Email</th>
-                <th className="px-5 py-4">Phone</th>
-                <th className="px-5 py-4">Assigned Doctor</th>
-                <th className="px-5 py-4">Account</th>
-                <th className="px-5 py-4">Assignment</th>
-                <th className="px-5 py-4">Action</th>
+                <th className="px-5 py-4 font-semibold">Patient</th>
+                <th className="px-5 py-4 font-semibold">NIC / Date of birth</th>
+                <th className="px-5 py-4 font-semibold">Email</th>
+                <th className="px-5 py-4 font-semibold">Phone</th>
+                <th className="px-5 py-4 font-semibold">Assigned Doctor</th>
+                <th className="px-5 py-4 font-semibold">Account</th>
+                <th className="px-5 py-4 font-semibold">Assignment</th>
+                <th className="px-5 py-4 font-semibold">Action</th>
               </tr>
             </thead>
 
-            <tbody className="divide-y divide-gray-100">
+            <tbody className="divide-y divide-[#D5E2F0]">
 
               {filteredPatients.length === 0 ? (
 
                 <tr>
                   <td
                     colSpan="8"
-                    className="text-center py-10 text-gray-500"
+                    className="py-10 text-center text-[#4A607A]"
                   >
                     No patients found.
                   </td>
@@ -324,24 +323,24 @@ export default function AdminPatientsPage() {
                   return (
                     <tr
                       key={patient._id}
-                      className="hover:bg-gray-50"
+                      className="transition hover:bg-[#EBF3FC]"
                     >
 
                       {/* Patient name */}
                       <td className="px-5 py-4">
-                        <div className="font-medium text-gray-800">
+                        <div className="font-medium text-[#10243E]">
                           {patient.fullName}
                         </div>
 
-                        <div className="text-xs text-gray-400 mt-1">
+                        <div className="mt-1 text-xs text-[#4A607A]">
                           {patient._id}
                         </div>
                       </td>
 
                       {/* Submitted identity details for administrator review */}
-                      <td className="px-5 py-4 text-gray-600">
+                      <td className="px-5 py-4 text-[#10243E]">
                         <div>{patient.nic || "Not provided"}</div>
-                        <div className="text-xs text-gray-400 mt-1">
+                        <div className="mt-1 text-xs text-[#4A607A]">
                           {patient.dateOfBirth
                             ? new Date(patient.dateOfBirth).toLocaleDateString()
                             : "Date of birth not provided"}
@@ -349,12 +348,12 @@ export default function AdminPatientsPage() {
                       </td>
 
                       {/* Email */}
-                      <td className="px-5 py-4 text-gray-600">
+                      <td className="px-5 py-4 text-[#10243E]">
                         {patient.email}
                       </td>
 
                       {/* Phone */}
-                      <td className="px-5 py-4 text-gray-600">
+                      <td className="px-5 py-4 text-[#10243E]">
                         {patient.phone || "Not provided"}
                       </td>
 
@@ -370,7 +369,7 @@ export default function AdminPatientsPage() {
                             )
                           }
                           disabled={isSaving || !isVerified || !patient.isActive}
-                          className="border border-gray-300 rounded-lg px-3 py-2 w-48 bg-white text-gray-700 outline-none focus:ring-2 focus:ring-blue-500"
+                          className="w-48 rounded-lg border border-[#D5E2F0] bg-white px-3 py-2 text-[#10243E] outline-none transition focus:border-[#0F52BA] focus:ring-2 focus:ring-[#2B7DE9]/30 disabled:cursor-not-allowed disabled:bg-[#F6F9FC] disabled:text-[#4A607A]"
                         >
 
                           <option value="">
@@ -393,14 +392,14 @@ export default function AdminPatientsPage() {
                       {/* Account verification status */}
                       <td className="px-5 py-4">
                         {isVerified ? (
-                          <span className="px-3 py-1 rounded-full text-xs font-medium bg-green-100 text-green-700">
+                          <span className="rounded-full bg-green-100 px-3 py-1 text-xs font-medium text-green-700">
                             Verified
                           </span>
                         ) : (
                           <button
                             onClick={() => handleVerifyPatient(patient._id)}
                             disabled={isVerifying}
-                            className="px-3 py-1 rounded-lg text-xs font-medium bg-orange-100 text-orange-800 hover:bg-orange-200 disabled:opacity-50"
+                            className="rounded-lg bg-orange-100 px-3 py-1 text-xs font-medium text-orange-800 transition hover:bg-orange-200 disabled:opacity-50"
                           >
                             {isVerifying ? "Verifying..." : "Verify NIC"}
                           </button>
@@ -410,11 +409,11 @@ export default function AdminPatientsPage() {
                       {/* Assignment status */}
                       <td className="px-5 py-4">
                         {isAssigned ? (
-                          <span className="px-3 py-1 rounded-full text-xs font-medium bg-green-100 text-green-700">
+                          <span className="rounded-full bg-[#EBF3FC] px-3 py-1 text-xs font-medium text-[#0F52BA]">
                             Assigned
                           </span>
                         ) : (
-                          <span className="px-3 py-1 rounded-full text-xs font-medium bg-orange-100 text-orange-700">
+                          <span className="rounded-full bg-orange-100 px-3 py-1 text-xs font-medium text-orange-700">
                             Not Assigned
                           </span>
                         )}
@@ -435,7 +434,7 @@ export default function AdminPatientsPage() {
                             !hasChanged ||
                             isSaving
                           }
-                          className="px-4 py-2 rounded-lg bg-blue-600 text-white font-medium hover:bg-blue-700 disabled:bg-gray-300 disabled:cursor-not-allowed transition"
+                          className="rounded-lg bg-[#0F52BA] px-4 py-2 font-medium text-white transition hover:bg-[#2B7DE9] disabled:cursor-not-allowed disabled:bg-[#D5E2F0] disabled:text-[#4A607A]"
                         >
 
                           {isSaving
@@ -461,7 +460,7 @@ export default function AdminPatientsPage() {
         </div>
 
         {/* Footer */}
-        <div className="p-4 border-t text-sm text-gray-500">
+        <div className="border-t border-[#D5E2F0] bg-[#F6F9FC] p-4 text-sm text-[#4A607A]">
           Showing {filteredPatients.length} of {patients.length} patients
         </div>
 
