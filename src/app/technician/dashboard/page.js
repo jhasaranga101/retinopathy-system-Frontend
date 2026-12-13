@@ -1,16 +1,20 @@
 "use client";
 
 import ProtectedRoute from "@/components/ProtectedRoute";
-import DashboardShell from "@/components/DashboardShell";
 import { Users, FlaskConical, FileUp } from "lucide-react";
 import Link from "next/link";
 export default function TechnicianDashboard() {
   return (
     <ProtectedRoute allowedRoles={["TECHNICIAN"]}>
-      <DashboardShell
-        title="Laboratory Technician Dashboard"
-        description="Manage patient laboratory tests and results."
-      >
+      <div>
+        <div className="mb-6">
+          <h1 className="text-2xl font-bold text-slate-900">
+            Laboratory Technician Dashboard
+          </h1>
+          <p className="mt-2 text-slate-500">
+            Manage patient laboratory tests and results.
+          </p>
+        </div>
 
         <div className="grid md:grid-cols-3 gap-6">
 
@@ -37,7 +41,7 @@ export default function TechnicianDashboard() {
 
         </div>
 
-      </DashboardShell>
+      </div>
     </ProtectedRoute>
   );
 }

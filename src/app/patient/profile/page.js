@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { useState } from "react";
 import ProtectedRoute from "@/components/ProtectedRoute";
-import DashboardShell from "@/components/DashboardShell";
 import { useAuth } from "@/context/AuthContext";
 
 export default function PatientProfilePage() {
@@ -68,10 +67,13 @@ export default function PatientProfilePage() {
 
   return (
     <ProtectedRoute allowedRoles={["PATIENT"]}>
-      <DashboardShell
-        title="My Profile"
-        description="Review and update your personal details."
-      >
+      <div>
+        <div className="mb-6">
+          <h1 className="text-2xl font-bold text-slate-900">My Profile</h1>
+          <p className="mt-2 text-slate-500">
+            Review and update your personal details.
+          </p>
+        </div>
         <div className="max-w-3xl space-y-6">
           {(error || success) && (
             <div className={`p-3 rounded-lg ${error ? "bg-red-50 text-red-700" : "bg-green-50 text-green-700"}`}>
@@ -211,7 +213,7 @@ export default function PatientProfilePage() {
             </button>
           </form>
         </div>
-      </DashboardShell>
+      </div>
     </ProtectedRoute>
   );
 }

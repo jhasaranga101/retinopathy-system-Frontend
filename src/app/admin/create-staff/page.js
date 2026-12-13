@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import { api } from "@/services/api";
 import { getAllStaff, setStaffActiveStatus } from "@/services/adminApi";
 import ProtectedRoute from "@/components/ProtectedRoute";
-import DashboardShell from "@/components/DashboardShell";
 
 const emptyForm = {
   fullName: "",
@@ -141,10 +140,13 @@ export default function CreateStaffPage() {
 
   return (
     <ProtectedRoute allowedRoles={["ADMIN"]}>
-      <DashboardShell
-        title="Staff Management"
-        description="View registered doctors and laboratory technicians, or create a new account."
-      >
+      <div>
+        <div className="mb-6">
+          <h1 className="text-2xl font-bold text-slate-900">Staff Management</h1>
+          <p className="mt-2 text-slate-500">
+            View registered doctors and laboratory technicians, or create a new account.
+          </p>
+        </div>
 
         <div className="space-y-6">
 
@@ -465,7 +467,7 @@ export default function CreateStaffPage() {
           </div>
         )}
 
-      </DashboardShell>
+      </div>
     </ProtectedRoute>
   );
 }

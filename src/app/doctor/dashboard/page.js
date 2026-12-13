@@ -2,16 +2,18 @@
 
 import Link from "next/link";
 import ProtectedRoute from "@/components/ProtectedRoute";
-import DashboardShell from "@/components/DashboardShell";
 import { Users, FileText, Activity } from "lucide-react";
 
 export default function DoctorDashboard() {
   return (
     <ProtectedRoute allowedRoles={["DOCTOR"]}>
-      <DashboardShell
-        title="Doctor Dashboard"
-        description="Manage patient examinations and medical reports."
-      >
+      <div>
+        <div className="mb-6">
+          <h1 className="text-2xl font-bold text-slate-900">Doctor Dashboard</h1>
+          <p className="mt-2 text-slate-500">
+            Manage patient examinations and medical reports.
+          </p>
+        </div>
         <div className="grid md:grid-cols-3 gap-6">
        
     <DashboardCard
@@ -39,7 +41,7 @@ export default function DoctorDashboard() {
   Patient Eye Images
 </Link>
         </div>
-      </DashboardShell>
+      </div>
     </ProtectedRoute>
   );
 }

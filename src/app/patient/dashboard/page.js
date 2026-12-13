@@ -2,16 +2,18 @@
 
 import Link from "next/link";
 import ProtectedRoute from "@/components/ProtectedRoute";
-import DashboardShell from "@/components/DashboardShell";
 import { FileText, Activity, HeartPulse } from "lucide-react";
 
 export default function PatientDashboard() {
   return (
     <ProtectedRoute allowedRoles={["PATIENT"]}>
-      <DashboardShell
-        title="Patient Dashboard"
-        description="View your health information and DR screening results."
-      >
+      <div>
+        <div className="mb-6">
+          <h1 className="text-2xl font-bold text-slate-900">Patient Dashboard</h1>
+          <p className="mt-2 text-slate-500">
+            View your health information and DR screening results.
+          </p>
+        </div>
         <div className="grid md:grid-cols-3 gap-6">
           <DashboardCard
             icon={<Activity size={30} />}
@@ -33,7 +35,7 @@ export default function PatientDashboard() {
             />
           </Link>
         </div>
-      </DashboardShell>
+      </div>
     </ProtectedRoute>
   );
 }
