@@ -164,13 +164,7 @@ export default function AdminPatientsPage() {
     (patient) => patient.accountStatus !== "VERIFIED"
   ).length;
 
-  if (loading) {
-    return (
-      <div className="p-6 text-center text-[#4A607A]">
-        Loading patient information...
-      </div>
-    );
-  }
+
 
   return (
     <div className="min-h-screen space-y-6 bg-[#F6F9FC] p-6">

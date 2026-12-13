@@ -13,6 +13,16 @@ export const getAllDoctors = async () => {
   return response.data;
 };
 
+export const getAllStaff = async () => {
+  const response = await api.get("/admin/staff");
+  return response.data;
+};
+
+export const setStaffActiveStatus = async (staffId, isActive) => {
+  const response = await api.patch(`/admin/staff/${staffId}/status`, { isActive });
+  return response.data;
+};
+
 export const verifyPatient = async (patientId) => {
   const response = await api.patch(`/admin/patients/${patientId}/verify`);
   return response.data;
