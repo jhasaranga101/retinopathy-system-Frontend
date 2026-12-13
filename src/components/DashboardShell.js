@@ -2,6 +2,8 @@
 
 import { useAuth } from "@/context/AuthContext";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
+import Image from "next/image";
 import { LogOut, Activity, UserRound } from "lucide-react";
 
 export default function DashboardShell({
@@ -49,7 +51,28 @@ export default function DashboardShell({
               </p>
             </div>
 
-            <UserRound className="text-gray-500" />
+            {user?.role === "PATIENT" ? (
+              <Link
+                href="/patient/profile"
+                aria-label="Edit patient profile"
+                className="text-gray-500 hover:text-blue-600"
+              >
+                {user?.profilePicture?.secureUrl ? (
+                  <Image
+                    src={user.profilePicture.secureUrl}
+                    alt=""
+                    width={36}
+                    height={36}
+                    unoptimized
+                    className="w-9 h-9 rounded-full object-cover"
+                  />
+                ) : (
+                  <UserRound />
+                )}
+              </Link>
+            ) : (
+              <UserRound className="text-gray-500" />
+            )}
 
             <button
               onClick={handleLogout}

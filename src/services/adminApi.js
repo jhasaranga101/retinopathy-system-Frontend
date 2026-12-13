@@ -13,6 +13,11 @@ export const getAllDoctors = async () => {
   return response.data;
 };
 
+export const verifyPatient = async (patientId) => {
+  const response = await api.patch(`/admin/patients/${patientId}/verify`);
+  return response.data;
+};
+
 // Assign or change doctor
 export const assignDoctor = async (patientId, doctorId) => {
   const response = await api.put("/admin/assign-doctor", {

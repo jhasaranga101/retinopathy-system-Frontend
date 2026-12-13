@@ -5,7 +5,8 @@ import { useEffect, useState } from "react";
 import {
   getAllPatients,
   getAllDoctors,
-  assignDoctor
+  assignDoctor,
+  verifyPatient
 } from "@/services/adminApi";
 
 export default function AdminPatientsPage() {
@@ -17,48 +18,50 @@ export default function AdminPatientsPage() {
 
   const [loading, setLoading] = useState(true);
   const [savingId, setSavingId] = useState(null);
+  const [verifyingId, setVerifyingId] = useState(null);
 
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
 
-  // Fetch patients and doctors
-  const fetchData = async () => {
-    try {
-      setLoading(true);
-      setError("");
-
-      const [patientData, doctorData] = await Promise.all([
-        getAllPatients(),
-        getAllDoctors()
-      ]);
-
-      setPatients(patientData.patients || []);
-      setDoctors(doctorData.doctors || []);
-
-      // Initialize dropdown values with assigned doctors
-      const initialSelections = {};
-
-      (patientData.patients || []).forEach((patient) => {
-        initialSelections[patient._id] =
-          patient.assignedDoctor?._id ||
-          patient.assignedDoctor ||
-          "";
-      });
-
-      setSelectedDoctors(initialSelections);
-
-    } catch (err) {
-      setError(
-        err.response?.data?.message ||
-        "Failed to load patient information"
-      );
-    } finally {
-      setLoading(false);
-    }
-  };
-
   useEffect(() => {
-    fetchData();
+    let active = true;
+
+    const loadPatients = async () => {
+      try {
+        const [patientData, doctorData] = await Promise.all([
+          getAllPatients(),
+          getAllDoctors()
+        ]);
+        if (!active) return;
+
+        const patientList = patientData.patients || [];
+        setError("");
+        setPatients(patientList);
+        setDoctors(doctorData.doctors || []);
+
+        const initialSelections = {};
+        patientList.forEach((patient) => {
+          initialSelections[patient._id] =
+            patient.assignedDoctor?._id ||
+            patient.assignedDoctor ||
+            "";
+        });
+        setSelectedDoctors(initialSelections);
+      } catch (err) {
+        if (!active) return;
+        setError(
+          err.response?.data?.message ||
+          "Failed to load patient information"
+        );
+      } finally {
+        if (active) setLoading(false);
+      }
+    };
+
+    loadPatients();
+    return () => {
+      active = false;
+    };
   }, []);
 
   // Handle dropdown change
@@ -116,6 +119,31 @@ export default function AdminPatientsPage() {
     }
   };
 
+  const handleVerifyPatient = async (patientId) => {
+    try {
+      setVerifyingId(patientId);
+      setError("");
+      setSuccess("");
+
+      const response = await verifyPatient(patientId);
+      setPatients((prev) =>
+        prev.map((patient) =>
+          patient._id === patientId
+            ? { ...patient, ...response.patient }
+            : patient
+        )
+      );
+      setSuccess(response.message || "Patient account verified successfully.");
+    } catch (err) {
+      setError(
+        err.response?.data?.message ||
+        "Unable to verify patient account"
+      );
+    } finally {
+      setVerifyingId(null);
+    }
+  };
+
   // Search patients
   const filteredPatients = patients.filter((patient) => {
     const searchText = search.toLowerCase();
@@ -123,7 +151,8 @@ export default function AdminPatientsPage() {
     return (
       patient.fullName?.toLowerCase().includes(searchText) ||
       patient.email?.toLowerCase().includes(searchText) ||
-      patient.phone?.toLowerCase().includes(searchText)
+      patient.phone?.toLowerCase().includes(searchText) ||
+      patient.nic?.toLowerCase().includes(searchText)
     );
   });
 
@@ -132,6 +161,9 @@ export default function AdminPatientsPage() {
   ).length;
 
   const unassignedCount = patients.length - assignedCount;
+  const pendingCount = patients.filter(
+    (patient) => patient.accountStatus !== "VERIFIED"
+  ).length;
 
   if (loading) {
     return (
@@ -151,12 +183,12 @@ export default function AdminPatientsPage() {
         </h1>
 
         <p className="text-gray-500 mt-1">
-          Manage patients and assign doctors.
+          Verify patient identities and manage doctor assignments.
         </p>
       </div>
 
       {/* Statistics */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
 
         <div className="bg-white rounded-xl shadow-sm border p-5">
           <p className="text-sm text-gray-500">
@@ -188,6 +220,16 @@ export default function AdminPatientsPage() {
           </h2>
         </div>
 
+        <div className="bg-white rounded-xl shadow-sm border p-5">
+          <p className="text-sm text-gray-500">
+            Pending Verification
+          </p>
+
+          <h2 className="text-3xl font-bold text-orange-500 mt-2">
+            {pendingCount}
+          </h2>
+        </div>
+
       </div>
 
       {/* Messages */}
@@ -214,7 +256,7 @@ export default function AdminPatientsPage() {
             </h2>
 
             <p className="text-sm text-gray-500 mt-1">
-              Assign a doctor to each patient.
+              Review submitted NIC details, verify accounts, and assign doctors.
             </p>
           </div>
 
@@ -235,10 +277,12 @@ export default function AdminPatientsPage() {
             <thead className="bg-gray-50 text-gray-600">
               <tr>
                 <th className="px-5 py-4">Patient</th>
+                <th className="px-5 py-4">NIC / Date of birth</th>
                 <th className="px-5 py-4">Email</th>
                 <th className="px-5 py-4">Phone</th>
                 <th className="px-5 py-4">Assigned Doctor</th>
-                <th className="px-5 py-4">Status</th>
+                <th className="px-5 py-4">Account</th>
+                <th className="px-5 py-4">Assignment</th>
                 <th className="px-5 py-4">Action</th>
               </tr>
             </thead>
@@ -249,7 +293,7 @@ export default function AdminPatientsPage() {
 
                 <tr>
                   <td
-                    colSpan="6"
+                    colSpan="8"
                     className="text-center py-10 text-gray-500"
                   >
                     No patients found.
@@ -269,11 +313,13 @@ export default function AdminPatientsPage() {
                     selectedDoctors[patient._id] ?? currentDoctorId;
 
                   const isAssigned = Boolean(currentDoctorId);
+                  const isVerified = patient.accountStatus === "VERIFIED";
 
                   const hasChanged =
                     selectedDoctorId !== currentDoctorId;
 
                   const isSaving = savingId === patient._id;
+                  const isVerifying = verifyingId === patient._id;
 
                   return (
                     <tr
@@ -289,6 +335,16 @@ export default function AdminPatientsPage() {
 
                         <div className="text-xs text-gray-400 mt-1">
                           {patient._id}
+                        </div>
+                      </td>
+
+                      {/* Submitted identity details for administrator review */}
+                      <td className="px-5 py-4 text-gray-600">
+                        <div>{patient.nic || "Not provided"}</div>
+                        <div className="text-xs text-gray-400 mt-1">
+                          {patient.dateOfBirth
+                            ? new Date(patient.dateOfBirth).toLocaleDateString()
+                            : "Date of birth not provided"}
                         </div>
                       </td>
 
@@ -313,7 +369,7 @@ export default function AdminPatientsPage() {
                               e.target.value
                             )
                           }
-                          disabled={isSaving}
+                          disabled={isSaving || !isVerified || !patient.isActive}
                           className="border border-gray-300 rounded-lg px-3 py-2 w-48 bg-white text-gray-700 outline-none focus:ring-2 focus:ring-blue-500"
                         >
 
@@ -334,21 +390,33 @@ export default function AdminPatientsPage() {
 
                       </td>
 
+                      {/* Account verification status */}
+                      <td className="px-5 py-4">
+                        {isVerified ? (
+                          <span className="px-3 py-1 rounded-full text-xs font-medium bg-green-100 text-green-700">
+                            Verified
+                          </span>
+                        ) : (
+                          <button
+                            onClick={() => handleVerifyPatient(patient._id)}
+                            disabled={isVerifying}
+                            className="px-3 py-1 rounded-lg text-xs font-medium bg-orange-100 text-orange-800 hover:bg-orange-200 disabled:opacity-50"
+                          >
+                            {isVerifying ? "Verifying..." : "Verify NIC"}
+                          </button>
+                        )}
+                      </td>
+
                       {/* Assignment status */}
                       <td className="px-5 py-4">
-
                         {isAssigned ? (
-
                           <span className="px-3 py-1 rounded-full text-xs font-medium bg-green-100 text-green-700">
                             Assigned
                           </span>
-
                         ) : (
-
                           <span className="px-3 py-1 rounded-full text-xs font-medium bg-orange-100 text-orange-700">
                             Not Assigned
                           </span>
-
                         )}
 
                       </td>
@@ -362,6 +430,8 @@ export default function AdminPatientsPage() {
                           }
                           disabled={
                             !selectedDoctorId ||
+                            !isVerified ||
+                            !patient.isActive ||
                             !hasChanged ||
                             isSaving
                           }

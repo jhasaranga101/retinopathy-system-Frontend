@@ -49,6 +49,22 @@ export function AuthProvider({ children }) {
     return response.data;
   };
 
+  const updateProfile = async (data) => {
+    const response = await api.put("/auth/profile", data);
+    setUser(response.data.user);
+    return response.data;
+  };
+
+  const uploadProfilePicture = async (file) => {
+    const formData = new FormData();
+    formData.append("image", file);
+    const response = await api.post("/auth/profile-picture", formData, {
+      headers: { "Content-Type": "multipart/form-data" }
+    });
+    setUser(response.data.user);
+    return response.data;
+  };
+
   const logout = () => {
     sessionStorage.removeItem("token");
     setUser(null);
@@ -56,7 +72,15 @@ export function AuthProvider({ children }) {
 
   return (
     <AuthContext.Provider
-      value={{ user, loading, login, register, logout }}
+      value={{
+        user,
+        loading,
+        login,
+        register,
+        updateProfile,
+        uploadProfilePicture,
+        logout
+      }}
     >
       {children}
     </AuthContext.Provider>

@@ -3,7 +3,7 @@
 import ProtectedRoute from "@/components/ProtectedRoute";
 import DashboardShell from "@/components/DashboardShell";
 import { Users, FlaskConical, FileUp } from "lucide-react";
-
+import Link from "next/link";
 export default function TechnicianDashboard() {
   return (
     <ProtectedRoute allowedRoles={["TECHNICIAN"]}>
@@ -31,6 +31,9 @@ export default function TechnicianDashboard() {
             title="Upload Reports"
             description="Upload laboratory reports."
           />
+          <Link href="/technician/patient-images">
+  Patient Image Upload
+</Link>
 
         </div>
 

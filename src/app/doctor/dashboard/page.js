@@ -34,6 +34,10 @@ export default function DoctorDashboard() {
               description="Review and create medical reports."
             />
           </Link>
+
+          <Link href="/doctor/patient-images">
+  Patient Eye Images
+</Link>
         </div>
       </DashboardShell>
     </ProtectedRoute>
