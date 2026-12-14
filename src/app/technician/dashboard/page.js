@@ -16,31 +16,7 @@ export default function TechnicianDashboard() {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-6">
-
-          <DashboardCard
-            icon={<Users size={30} />}
-            title="Patients"
-            description="View patients assigned for testing."
-          />
-
-          <DashboardCard
-            icon={<FlaskConical size={30} />}
-            title="Laboratory Tests"
-            description="Enter glucose, HbA1c and blood pressure results."
-          />
-
-          <DashboardCard
-            icon={<FileUp size={30} />}
-            title="Upload Reports"
-            description="Upload laboratory reports."
-          />
-          <Link href="/technician/patient-images">
-  Patient Image Upload
-</Link>
-
-        </div>
-
+       
       </div>
     </ProtectedRoute>
   );

@@ -17,8 +17,9 @@ export default function DoctorLayout({ children }) {
       showTopNavLinks
       navItems={[
         { label: "Dashboard", href: "/doctor/dashboard" },
-        { label: "MY Patients", href: "/doctor/patients" },
-        { label: "Medical Reports", href: "/doctor/medical-reports" },
+        { label: "My Patients", href: "/doctor/patients" },
+         { label: "Appointments", href: "/doctor/Appointments" },
+        { label: "Notifications", href: "/doctor/notifications" },
         { label: "Settings", href: "/doctor/patient-images" },
       ]}
     >

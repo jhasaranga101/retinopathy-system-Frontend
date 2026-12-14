@@ -1,45 +1,47 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
+import { getMyPatients } from "@/services/doctorApi";
 
 const menus = {
   ADMIN: [
     { label: "Dashboard", href: "/admin/dashboard", icon: "dashboard" },
     { label: "Patients", href: "/admin/patient-management", icon: "users" },
-    { label: "staff", href: "/admin/create-staff", icon: "doctor" },
-    { label: "Lab Technicians", href: "/admin/technicians", icon: "flask" },
-    { label: "Patient Assignments", href: "/admin/assignments", icon: "assignment" },
-    { label: "Account Verification", href: "/admin/verifications", icon: "shield" },
-    { label: "Reports", href: "/admin/reports", icon: "reports" },
-    { label: "Settings", href: "/admin/settings", icon: "settings" },
+    { label: "staff", href: "/admin/create-staff", icon: "doctor" },   
+    { label: "Notifications", href: "/patient/notifications", icon: "bell" },
+    { label: "Settings", href: "/admin/settings", icon: "wrench" },
   ],
 
   DOCTOR: [
     { label: "Dashboard", href: "/doctor/dashboard", icon: "dashboard" },
-    { label: "My Patients", href: "/doctor/patients", icon: "users" },
- 
+    { label: "Patient Details", href: "/doctor/patient-details", icon: "users" },
+    { label: "Test Requests", href: "/doctor/test-requests", icon: "assignment" },
+    { label: "Medical History", href: "/doctor/medical-history", icon: "history" },
+    { label: "Medical Reports", href: "/doctor/medical-reports", icon: "reports" },
+    { label: "Image Analysis", href: "/doctor/image-analysis", icon: "eye" },
+     { label: "Prescriptions", href: "/doctor/prescriptions", icon: "pill" },
     { label: "Notifications", href: "/doctor/notifications", icon: "bell" },
     { label: "My Profile", href: "/doctor/profile", icon: "user" },
   ],
 
   TECHNICIAN: [
     { label: "Dashboard", href: "/technician/dashboard", icon: "dashboard" },
-    { label: "Patients", href: "/technician/patients", icon: "users" },
-    { label: "Upload Reports", href: "/technician/upload-reports", icon: "upload" },
+    { label: "Text-Request", href: "/technician/text-requests", icon: "assignment" },
+    { label: "Schedule", href: "/technician/schedule", icon: "calendar" },
     { label: "Medical Reports", href: "/technician/medical-reports", icon: "reports" },
-    { label: "Test Results", href: "/technician/test-results", icon: "flask" },
+    { label: "Notifications", href: "/technician/notifications", icon: "bell" },
     { label: "My Profile", href: "/technician/profile", icon: "user" },
   ],
 
   PATIENT: [
     { label: "Dashboard", href: "/patient/dashboard", icon: "dashboard" },
-    { label: "My Doctor", href: "/patient/my-doctor", icon: "doctor" },
-    { label: "Upload Fundus Images", href: "/patient/upload-images", icon: "upload" },
-    { label: "My DR Results", href: "/patient/dr-results", icon: "eye" },
     { label: "Medical Reports", href: "/patient/medical-reports", icon: "reports" },
     { label: "Health History", href: "/patient/health-history", icon: "history" },
+    { label: "Lab Test", href: "/patient/Labtest", icon: "flask" },
+    { label: "Prescriptions", href: "/patient/prescriptions", icon: "pill" },   
     { label: "Notifications", href: "/patient/notifications", icon: "bell" },
     { label: "My Profile", href: "/patient/profile", icon: "user" },
   ],
@@ -60,6 +62,9 @@ const iconPaths = {
   bell: "M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9 M10 21h4",
   user: "M20 21a8 8 0 0 0-16 0 M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8",
   upload: "M12 16V3 M7 8l5-5 5 5 M4 16v5h16v-5",
+  pill: "M10.5 20.5a5.5 5.5 0 0 1-7.8-7.8l8.5-8.5a5.5 5.5 0 0 1 7.8 7.8l-8.5 8.5z M8.5 8.5l7 7",
+  wrench: "M14.7 6.3a5 5 0 0 0-6.4 6.4L3 18a2.12 2.12 0 0 0 3 3l5.3-5.3a5 5 0 0 0 6.4-6.4L14 13l-3-3z",
+  calendar: "M8 2v4 M16 2v4 M3 10h18 M5 4h14a2 2 0 0 1 2 2v14H3V6a2 2 0 0 1 2-2z",
 };
 
 function MenuIcon({ name }) {
@@ -87,6 +92,9 @@ export default function Sidebar({
   hideBrand = false,
   belowTopNav = false,
 }) {
+  const [selectedPatient, setSelectedPatient] = useState(null);
+  const [patientLoading, setPatientLoading] = useState(false);
+  const [patientError, setPatientError] = useState("");
   const pathname = usePathname();
   const router = useRouter();
   const auth = useAuth();
@@ -96,6 +104,48 @@ export default function Sidebar({
 
   const role = user?.role?.toUpperCase();
   const menuItems = menus[role] || [];
+  const patientId =
+    role === "DOCTOR"
+      ? pathname?.match(/^\/doctor\/patients\/([^/]+)\/?$/)?.[1]
+      : null;
+
+  useEffect(() => {
+    if (!patientId) {
+      setSelectedPatient(null);
+      setPatientError("");
+      return;
+    }
+
+    let active = true;
+    setPatientLoading(true);
+    setPatientError("");
+
+    getMyPatients()
+      .then((result) => {
+        if (!active) return;
+        const patient = (result.patients || []).find(
+          (item) => String(item._id) === String(patientId)
+        );
+
+        if (patient) {
+          setSelectedPatient(patient);
+        } else {
+          setPatientError("Patient not found.");
+        }
+      })
+      .catch((error) => {
+        if (!active) return;
+        console.error("Unable to load selected patient for sidebar:", error);
+        setPatientError("Unable to load patient.");
+      })
+      .finally(() => {
+        if (active) setPatientLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [patientId]);
 
   const handleLogout = async () => {
     try {
@@ -140,7 +190,13 @@ export default function Sidebar({
         `}
       >
         {/* Brand */}
-        <div className={`flex h-[76px] shrink-0 items-center border-b border-[#D5E2F0] px-4 ${hideBrand ? "justify-end" : "justify-between"}`}>
+        <div
+          className={`flex shrink-0 items-center px-4 ${
+            hideBrand
+              ? "hidden"
+              : "h-[70px] justify-between border-b border-[#D5E2F0]"
+          }`}
+        >
           {!hideBrand && (
             <Link
               href={`/${role?.toLowerCase() || "patient"}/dashboard`}
@@ -164,39 +220,108 @@ export default function Sidebar({
             </Link>
           )}
 
-          <button
-            onClick={() => setCollapsed(!collapsed)}
-            className="hidden rounded-lg p-2 text-[#4A607A] transition hover:bg-[#EBF3FC] hover:text-[#0B2E59] lg:block"
-            title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-          >
-            <svg
-              className={`h-4 w-4 transition-transform ${collapsed ? "rotate-180" : ""}`}
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
+          {!hideBrand && (
+            <button
+              onClick={() => setCollapsed(!collapsed)}
+              className="hidden rounded-lg p-2 text-[#4A607A] transition hover:bg-[#EBF3FC] hover:text-[#0B2E59] lg:block"
+              title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
             >
-              <path d="m15 18-6-6 6-6" />
-            </svg>
-          </button>
+              <svg
+                className={`h-4 w-4 transition-transform ${collapsed ? "rotate-180" : ""}`}
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+              >
+                <path d="m15 18-6-6 6-6" />
+              </svg>
+            </button>
+          )}
 
-          <button
-            onClick={() => setMobileOpen(false)}
-            className="rounded-lg p-2 text-[#4A607A] hover:bg-[#EBF3FC] lg:hidden"
-            aria-label="Close menu"
-          >
-            ✕
-          </button>
+          {!hideBrand && (
+            <button
+              onClick={() => setMobileOpen(false)}
+              className="rounded-lg p-2 text-[#4A607A] hover:bg-[#EBF3FC] lg:hidden"
+              aria-label="Close menu"
+            >
+              ✕
+            </button>
+          )}
         </div>
 
 
         {/* Navigation */}
-        <nav className="flex-1 overflow-y-auto px-3 py-5">
-          {!collapsed && (
-            <p className="mb-3 px-3 text-[10px] font-bold uppercase tracking-[0.15em] text-[#4A607A]">
-              Main Menu
-            </p>
+        <nav
+          className={`flex-1 overflow-y-auto px-3 ${
+            hideBrand ? "py-2" : "py-5"
+          }`}
+        >
+          {patientId && !collapsed && (
+            <div
+              className="mb-4 flex items-center justify-between gap-2"
+              title={
+                selectedPatient
+                  ? `${selectedPatient.fullName} (${selectedPatient.patientCode || "ID unavailable"})`
+                  : undefined
+              }
+            >
+              <div className={`min-w-0 ${collapsed ? "text-center" : ""}`}>
+                <p className="truncate text-sm font-semibold text-[#0B2E59]">
+                  {patientLoading
+                    ? "Loading patient..."
+                    : selectedPatient?.fullName || patientError}
+                </p>
+                <p className="mt-1 truncate font-mono text-xs text-[#1D4ED8]">
+                  {selectedPatient?.patientCode || (patientLoading ? "Loading ID..." : "")}
+                </p>
+              </div>
+              <div className="flex shrink-0 items-center">
+                <button
+                  onClick={() => setCollapsed(!collapsed)}
+                  className="hidden rounded-lg p-2 text-[#4A607A] transition hover:bg-[#EBF3FC] hover:text-[#0B2E59] lg:block"
+                  title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+                  aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+                >
+                  <svg
+                    className={`h-4 w-4 transition-transform ${collapsed ? "rotate-180" : ""}`}
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                  >
+                    <path d="m15 18-6-6 6-6" />
+                  </svg>
+                </button>
+                <button
+                  onClick={() => setMobileOpen(false)}
+                  className="rounded-lg p-2 text-[#4A607A] hover:bg-[#EBF3FC] lg:hidden"
+                  aria-label="Close menu"
+                >
+                  ✕
+                </button>
+              </div>
+            </div>
           )}
+          {patientId && collapsed && (
+            <button
+              onClick={() => setCollapsed(false)}
+              className="mb-4 flex w-full justify-center rounded-lg p-2 text-[#4A607A] transition hover:bg-[#EBF3FC] hover:text-[#0B2E59] lg:flex"
+              title="Expand sidebar"
+              aria-label="Expand sidebar"
+            >
+              <svg
+                className="h-4 w-4 rotate-180"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+              >
+                <path d="m15 18-6-6 6-6" />
+              </svg>
+            </button>
+          )}
+
+       
 
           <div className="space-y-1">
             {menuItems.map((item) => {

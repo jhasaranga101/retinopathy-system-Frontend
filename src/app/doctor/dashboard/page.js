@@ -14,39 +14,7 @@ export default function DoctorDashboard() {
             Manage patient examinations and medical reports.
           </p>
         </div>
-        <div className="grid md:grid-cols-3 gap-6">
-          <Link href="/doctor/patients" className="block">
-            <DashboardCard
-              icon={<Users size={30} />}
-              title="Patients"
-              description="View and manage patient records."
-            />
-          </Link>
-
-          <Link href="/doctor/patient-images" className="block">
-            <DashboardCard
-              icon={<Activity size={30} />}
-              title="DR Examinations"
-              description="Review retinal image examination results."
-            />
-          </Link>
-
-          <Link href="/doctor/medical-reports/" className="block">
-            <DashboardCard
-              icon={<FileText size={30} />}
-              title="Medical Reports"
-              description="Review and create medical reports."
-            />
-          </Link>
-
-          <Link href="/doctor/patient-images" className="block">
-            <DashboardCard
-              icon={<Activity size={30} />}
-              title="Patient Eye Images"
-              description="View and assess patient retinal images."
-            />
-          </Link>
-        </div>
+        
       </div>
     </ProtectedRoute>
   );

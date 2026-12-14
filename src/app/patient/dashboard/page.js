@@ -15,17 +15,7 @@ export default function PatientDashboard() {
           </p>
         </div>
         <div className="grid md:grid-cols-3 gap-6">
-          <DashboardCard
-            icon={<Activity size={30} />}
-            title="DR Screening"
-            description="View your diabetic retinopathy screening results."
-          />
-
-          <DashboardCard
-            icon={<HeartPulse size={30} />}
-            title="Health Parameters"
-            description="View your blood glucose, HbA1c and blood pressure."
-          />
+        
 
           <Link href="/patient/medical-reports" className="block">
             <DashboardCard

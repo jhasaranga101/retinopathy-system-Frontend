@@ -102,43 +102,8 @@ export default function DoctorPatientDetailPage() {
   return (
     <ProtectedRoute allowedRoles={["DOCTOR"]}>
       <div className="mx-auto max-w-7xl">
-        <div className="mb-6">
-          <Link
-            href="/doctor/patients"
-            className="text-sm font-semibold text-[#1D4ED8] hover:underline"
-          >
-            &larr; Back to My Patients
-          </Link>
-          <h1 className="mt-3 text-2xl font-extrabold text-[#0F172A] sm:text-3xl">
-            {patient?.fullName || "Patient Workspace"}
-          </h1>
-          {patient?.patientCode && (
-            <p className="mt-1 font-mono text-sm font-semibold text-[#1D4ED8]">
-              {patient.patientCode}
-            </p>
-          )}
-        </div>
-
-        <nav
-          aria-label="Patient sections"
-          className="mb-6 flex gap-1 overflow-x-auto rounded-2xl border border-[#E2E8F0] bg-white p-2 shadow-sm"
-        >
-          {sections.map((section) => (
-            <button
-              key={section.id}
-              type="button"
-              onClick={() => setActiveSection(section.id)}
-              aria-current={activeSection === section.id ? "page" : undefined}
-              className={`shrink-0 whitespace-nowrap rounded-xl px-4 py-3 text-sm font-semibold transition sm:flex-1 ${
-                activeSection === section.id
-                  ? "bg-[#0F52BA] text-white"
-                  : "text-[#475569] hover:bg-[#EFF6FF] hover:text-[#0F52BA]"
-              }`}
-            >
-              {section.label}
-            </button>
-          ))}
-        </nav>
+        
+        
 
         <section className="min-h-[420px] rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-sm sm:p-7">
             <div className="mb-6 border-b border-[#E2E8F0] pb-5">
