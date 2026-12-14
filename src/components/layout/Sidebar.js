@@ -7,8 +7,8 @@ import { useAuth } from "@/context/AuthContext";
 const menus = {
   ADMIN: [
     { label: "Dashboard", href: "/admin/dashboard", icon: "dashboard" },
-    { label: "Patients", href: "/admin/patients", icon: "users" },
-    { label: "Doctors", href: "/admin/doctors", icon: "doctor" },
+    { label: "Patients", href: "/admin/patient-management", icon: "users" },
+    { label: "staff", href: "/admin/create-staff", icon: "doctor" },
     { label: "Lab Technicians", href: "/admin/technicians", icon: "flask" },
     { label: "Patient Assignments", href: "/admin/assignments", icon: "assignment" },
     { label: "Account Verification", href: "/admin/verifications", icon: "shield" },
@@ -19,10 +19,7 @@ const menus = {
   DOCTOR: [
     { label: "Dashboard", href: "/doctor/dashboard", icon: "dashboard" },
     { label: "My Patients", href: "/doctor/patients", icon: "users" },
-    { label: "DR Image Analysis", href: "/doctor/image-analysis", icon: "eye" },
-    { label: "Segmentation Results", href: "/doctor/segmentation", icon: "scan" },
-    { label: "Medical Reports", href: "/doctor/medical-reports", icon: "reports" },
-    { label: "Patient History", href: "/doctor/patient-history", icon: "history" },
+ 
     { label: "Notifications", href: "/doctor/notifications", icon: "bell" },
     { label: "My Profile", href: "/doctor/profile", icon: "user" },
   ],
@@ -86,7 +83,9 @@ export default function Sidebar({
   mobileOpen,
   setMobileOpen,
   collapsed,
-  setCollapsed
+  setCollapsed,
+  hideBrand = false,
+  belowTopNav = false,
 }) {
   const pathname = usePathname();
   const router = useRouter();
@@ -124,41 +123,46 @@ export default function Sidebar({
         <button
           aria-label="Close sidebar"
           onClick={() => setMobileOpen(false)}
-          className="fixed inset-0 z-40 bg-[#0B2E59]/50 lg:hidden"
+          className={`fixed inset-x-0 bottom-0 z-40 bg-[#0B2E59]/50 lg:hidden ${
+            belowTopNav ? "top-[70px]" : "top-0"
+          }`}
         />
       )}
 
       <aside
         className={`
-          fixed inset-y-0 left-0 z-50 flex flex-col
+          fixed left-0 z-50 flex flex-col
           border-r border-[#D5E2F0] bg-white
           transition-all duration-300 ease-in-out
+          ${belowTopNav ? "top-[70px] bottom-0" : "inset-y-0"}
           ${collapsed ? "w-[76px]" : "w-[260px]"}
           ${mobileOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"}
         `}
       >
         {/* Brand */}
-        <div className="flex h-[76px] shrink-0 items-center justify-between border-b border-[#D5E2F0] px-4">
-          <Link
-            href={`/${role?.toLowerCase() || "patient"}/dashboard`}
-            onClick={() => setMobileOpen(false)}
-            className="flex min-w-0 items-center gap-3"
-          >
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0F52BA] text-white shadow-lg shadow-[#0F52BA]/25">
-              <MenuIcon name="eye" />
-            </div>
-
-            {!collapsed && (
-              <div className="min-w-0">
-                <h1 className="truncate text-base font-bold text-[#0B2E59]">
-                  RetinaCare
-                </h1>
-                <p className="text-[10px] font-medium tracking-wider text-[#4A607A]">
-                  MANAGEMENT SYSTEM
-                </p>
+        <div className={`flex h-[76px] shrink-0 items-center border-b border-[#D5E2F0] px-4 ${hideBrand ? "justify-end" : "justify-between"}`}>
+          {!hideBrand && (
+            <Link
+              href={`/${role?.toLowerCase() || "patient"}/dashboard`}
+              onClick={() => setMobileOpen(false)}
+              className="flex min-w-0 items-center gap-3"
+            >
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0F52BA] text-white shadow-lg shadow-[#0F52BA]/25">
+                <MenuIcon name="eye" />
               </div>
-            )}
-          </Link>
+
+              {!collapsed && (
+                <div className="min-w-0">
+                  <h1 className="truncate text-base font-bold text-[#0B2E59]">
+                    RetinaCare
+                  </h1>
+                  <p className="text-[10px] font-medium tracking-wider text-[#4A607A]">
+                    MANAGEMENT SYSTEM
+                  </p>
+                </div>
+              )}
+            </Link>
+          )}
 
           <button
             onClick={() => setCollapsed(!collapsed)}

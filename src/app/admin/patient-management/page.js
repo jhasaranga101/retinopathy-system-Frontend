@@ -149,6 +149,7 @@ export default function AdminPatientsPage() {
 
     return (
       patient.fullName?.toLowerCase().includes(searchText) ||
+      patient.patientCode?.toLowerCase().includes(searchText) ||
       patient.email?.toLowerCase().includes(searchText) ||
       patient.phone?.toLowerCase().includes(searchText) ||
       patient.nic?.toLowerCase().includes(searchText)
@@ -327,7 +328,10 @@ export default function AdminPatientsPage() {
                         </div>
 
                         <div className="mt-1 text-xs text-[#4A607A]">
-                          {patient._id}
+                          Patient ID:{" "}
+                          <span className="font-mono font-semibold text-[#0F52BA]">
+                            {patient.patientCode}
+                          </span>
                         </div>
                       </td>
 
